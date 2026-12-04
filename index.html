@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#ff4fa0">
+<meta property="og:title" content="Анжела, срочный вопрос 💊">
+<meta property="og:description" content="Открой, это важно. Медицинский опрос от Андрея.">
+<title>Анжела, срочный вопрос 💊</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ctext y='26' font-size='27'%3E💊%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;800&family=Manrope:wght@500;700;800&family=Marck+Script&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- Живой фон: розовая основа, по ней плывут размытые пятна цвета -->
+<div class="aura" aria-hidden="true">
+  <i class="blob b1"></i><i class="blob b2"></i><i class="blob b3"></i>
+  <i class="blob b4"></i><i class="blob b5"></i><i class="blob b6"></i>
+</div>
+<div class="grain" aria-hidden="true"></div>
+<canvas id="fx" aria-hidden="true"></canvas>
+
+<nav class="dots" aria-label="Страницы">
+  <i class="on"></i><i></i><i></i><i></i><i></i><i></i>
+</nav>
+
+<main>
+
+  <!-- 0. Вступление -->
+  <section class="scene active" id="s-intro">
+    <p class="over"><i></i>Срочная медицинская почта</p>
+    <h1 class="split">Анжела,</h1>
+    <h2 class="split accent">у меня к тебе один очень важный вопрос</h2>
+    <p class="lead">Отвечать строго честно. От ответа зависит всё.</p>
+    <button class="btn" data-go="s-ask"><span>Я готова</span><b>→</b></button>
+  </section>
+
+  <!-- 1. Вопрос про таблетку -->
+  <section class="scene" id="s-ask">
+    <p class="over"><i></i>Вопрос № 1 из 1</p>
+    <div class="pill-hero" aria-hidden="true"><span class="pill"><i></i><i></i></span></div>
+    <h2 class="q">Ты сегодня пила <em>целую</em> таблетку или <em>половину</em>?</h2>
+    <div class="choices">
+      <button class="btn" id="whole"><span>Целую</span><b>💊</b></button>
+      <button class="btn ghost" id="half" type="button"><span>Половину</span></button>
+    </div>
+    <p class="tease" id="tease" aria-live="polite"></p>
+  </section>
+
+  <!-- 2. Ответ -->
+  <section class="scene" id="s-love">
+    <h2 class="love" id="love">я тебя тоже,</h2>
+    <div class="ring" id="ring" aria-hidden="true">
+      <svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="52"/><circle class="run" cx="60" cy="60" r="52"/></svg>
+      <span id="count">3</span>
+    </div>
+    <div class="joke" id="joke">
+      <p class="small">хахах шучу 😭</p>
+      <p class="mid">не последний понедельник, а</p>
+      <p class="big">пошла ты нахуй <span class="heart">🖤</span></p>
+      <button class="btn" data-go="s-music"><span>Ладно, дальше</span><b>→</b></button>
+    </div>
+  </section>
+
+  <!-- 3. Пластинки -->
+  <section class="scene" id="s-music">
+    <p class="over"><i></i>Лечебная музыка</p>
+    <h2 class="title">Принимать <em>по одной</em>, целиком</h2>
+    <div class="crate" id="crate">
+      <div class="slide" data-track="0">
+        <div class="deck">
+          <div class="record" style="--label:#ff4fa0"><div class="label"><b>Cold Carti</b><small>сторона А</small></div></div>
+          <div class="arm" aria-hidden="true"></div>
+        </div>
+        <p class="song">всегда ненавидел быть слабым</p>
+        <p class="artist">Cold Carti</p>
+      </div>
+      <div class="slide" data-track="1">
+        <div class="deck">
+          <div class="record" style="--label:#7cd3ff"><div class="label"><b>MAYOT</b><small>сторона Б</small></div></div>
+          <div class="arm" aria-hidden="true"></div>
+        </div>
+        <p class="song" id="song2">новый трек</p>
+        <p class="artist">MAYOT</p>
+      </div>
+    </div>
+    <div class="player">
+      <button class="round" id="prev" aria-label="Предыдущая пластинка">‹</button>
+      <button class="round play" id="play" aria-label="Играть"><span class="ico">▶</span></button>
+      <button class="round" id="nextTrack" aria-label="Следующая пластинка">›</button>
+    </div>
+    <div class="bar"><i id="progress"></i></div>
+    <p class="hint" id="musicHint">свайпни, чтобы сменить пластинку</p>
+    <audio id="a0" preload="none" src="music/1.mp3"></audio>
+    <audio id="a1" preload="none" src="music/2.mp3"></audio>
+    <button class="btn" data-go="s-game"><span>Теперь игра</span><b>→</b></button>
+  </section>
+
+  <!-- 4. Мини-игра -->
+  <section class="scene" id="s-game">
+    <p class="over"><i></i>Мини-игра</p>
+    <h2 class="title">Витаминный <em>дождь</em></h2>
+    <div class="arena" id="arena">
+      <canvas id="game"></canvas>
+      <div class="hud"><span id="hScore">0</span><span id="hTime">30</span><span id="hLives">❤❤❤</span></div>
+      <div class="veil" id="veil">
+        <h3 id="veilTitle">Лови витаминки кружкой</h3>
+        <p id="veilText">💊 +1 · 🍊 +2 · 💗 +3<br>🦠 микробы забирают жизнь<br>Води пальцем или мышкой</p>
+        <button class="btn" id="startGame"><span>Начать</span><b>▶</b></button>
+      </div>
+    </div>
+    <button class="btn ghost" data-go="s-end"><span>К последнему</span><b>→</b></button>
+  </section>
+
+  <!-- 5. Финал -->
+  <section class="scene" id="s-end">
+    <canvas id="name" aria-label="Из звёздочек собирается имя Анжела"></canvas>
+    <h2 class="split accent">выздоравливай скорее</h2>
+    <p class="lead">Пей таблетки целиком, слушай пластинки и не болей. А если станет скучно, у тебя всегда есть я и этот сайт.</p>
+    <p class="sign">твой Андрей</p>
+    <button class="btn ghost" data-go="s-intro"><span>Сначала</span><b>↺</b></button>
+  </section>
+
+</main>
+
+<script src="app.js"></script>
+</body>
+</html>
