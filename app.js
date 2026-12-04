@@ -4,6 +4,49 @@ const $$ = s => [...document.querySelectorAll(s)];
 const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const rand = (a, b) => a + Math.random() * (b - a);
 
+
+/* ================= живой фон =================
+   Рисуем на крошечном холсте (~1/10 экрана) и растягиваем:
+   браузер сам даёт мягкое размытие бесплатно, нагрузка почти нулевая. */
+(function () {
+  const cv = document.getElementById('bg'), c = cv.getContext('2d', { alpha: false });
+  const blobs = [
+    { col: [62, 201, 242], a: .75, r: .62, x: .15, y: .15, sx: .23, sy: .17, px: 0, py: 1 },
+    { col: [255, 255, 255], a: .55, r: .5, x: .85, y: .25, sx: .19, sy: .21, px: 2, py: 0 },
+    { col: [164, 107, 255], a: .6, r: .6, x: .55, y: .95, sx: .15, sy: .25, px: 4, py: 3 },
+    { col: [255, 45, 143], a: .7, r: .45, x: .6, y: .5, sx: .27, sy: .19, px: 1, py: 5 },
+    { col: [191, 234, 255], a: .6, r: .4, x: .15, y: .85, sx: .21, sy: .13, px: 3, py: 2 },
+    { col: [255, 209, 234], a: .65, r: .38, x: .85, y: .8, sx: .17, sy: .23, px: 5, py: 4 }
+  ];
+  let W = 0, H = 0;
+  function size() {
+    const k = 10;
+    W = Math.max(24, Math.round(innerWidth / k)); H = Math.max(24, Math.round(innerHeight / k));
+    cv.width = W; cv.height = H;
+  }
+  size(); addEventListener('resize', size);
+  function frame(now) {
+    const t = now / 1000, m = Math.max(W, H);
+    const base = c.createLinearGradient(0, 0, W * .4, H);
+    base.addColorStop(0, '#ff8cc6'); base.addColorStop(.5, '#ff4fa0'); base.addColorStop(1, '#e0127a');
+    c.globalCompositeOperation = 'source-over';
+    c.fillStyle = base; c.fillRect(0, 0, W, H);
+    for (const b of blobs) {
+      const x = (b.x + Math.sin(t * b.sx + b.px) * .28) * W;
+      const y = (b.y + Math.cos(t * b.sy + b.py) * .28) * H;
+      const r = b.r * m * (1 + Math.sin(t * .3 + b.px) * .15);
+      const g = c.createRadialGradient(x, y, 0, x, y, r);
+      const [R, G, B] = b.col;
+      g.addColorStop(0, `rgba(${R},${G},${B},${b.a})`);
+      g.addColorStop(.5, `rgba(${R},${G},${B},${b.a * .45})`);
+      g.addColorStop(1, `rgba(${R},${G},${B},0)`);
+      c.fillStyle = g; c.fillRect(0, 0, W, H);
+    }
+    if (!reduced) requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
+})();
+
 /* ================= буквы по одной ================= */
 $$('.split').forEach(el => {
   let i = 0;
@@ -101,13 +144,18 @@ function jump(px, py) {
   tease.textContent = teases[dodges++ % teases.length];
   tease.classList.remove('pop'); void tease.offsetWidth; tease.classList.add('pop');
 }
+let pmQueued = false, pmE = null;
 document.addEventListener('pointermove', e => {
   if (current !== 's-ask' || e.pointerType === 'touch') return;
+  pmE = e; if (pmQueued) return; pmQueued = true;
+  requestAnimationFrame(() => { pmQueued = false; nearHalf(pmE); });
+});
+function nearHalf(e) {
   const b = half.getBoundingClientRect();
   const dx = Math.max(Math.abs(e.clientX - (b.left + b.width / 2)) - b.width / 2, 0);
   const dy = Math.max(Math.abs(e.clientY - (b.top + b.height / 2)) - b.height / 2, 0);
   if (Math.hypot(dx, dy) < 70) jump(e.clientX, e.clientY);
-});
+}
 half.addEventListener('pointerdown', e => { e.preventDefault(); jump(e.clientX, e.clientY); });
 half.addEventListener('touchstart', e => { e.preventDefault(); const t = e.touches[0]; jump(t.clientX, t.clientY); }, { passive: false });
 half.addEventListener('click', e => { e.preventDefault(); jump(e.clientX || innerWidth / 2, e.clientY || innerHeight / 2); });
@@ -293,16 +341,20 @@ async function drawName() {
   for (let y = 0; y < h; y += step) for (let x = 0; x < w; x += step) if (d[(y * w + x) * 4 + 3] > 120)
     pts.push({ x, y, fx: rand(0, w), fy: rand(-h, h * 2), ph: rand(0, 7), c: Math.random() < .25 ? '#7cd3ff' : '#fff' });
   const t0 = performance.now();
+  const white = pts.filter(q => q.c === '#fff'), blue = pts.filter(q => q.c !== '#fff');
+  const rad = Math.max(1, w / 420);
   (function paint(now) {
     const el = now - t0, p = reduced ? 1 : Math.min(1, el / 2200), e = 1 - (1 - p) ** 3;
     nctx.clearRect(0, 0, w, h);
-    for (const q of pts) {
-      nctx.fillStyle = q.c;
-      nctx.beginPath();
-      nctx.arc(q.fx + (q.x - q.fx) * e, q.fy + (q.y - q.fy) * e, Math.max(1, w / 420) * (1 + .35 * Math.sin(el / 300 + q.ph)), 0, 7);
+    for (const [list, col] of [[white, '#fff'], [blue, '#7cd3ff']]) {
+      nctx.fillStyle = col; nctx.beginPath();
+      for (const q of list) {
+        const x = q.fx + (q.x - q.fx) * e, y = q.fy + (q.y - q.fy) * e, rr = rad * (1 + .3 * Math.sin(el / 300 + q.ph));
+        nctx.moveTo(x + rr, y); nctx.arc(x, y, rr, 0, 6.283);
+      }
       nctx.fill();
     }
-    if (current === 's-end' && !reduced) nameFrame = requestAnimationFrame(paint);
+    if (current === 's-end' && !reduced && el < 6000) nameFrame = requestAnimationFrame(paint);
   })(t0);
 }
 hooks['s-end'] = { enter() { drawName(); setTimeout(() => { const [x, y] = center(nameCv); burst(x, y, 60); }, 1800); } };
