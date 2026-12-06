@@ -4,7 +4,7 @@
   const MONTHS = ['январь','февраль','март','апрель','май','июнь','июль','август','сентябрь','октябрь','ноябрь','декабрь'];
   const MONTHS_GEN = ['января','февраля','марта','апреля','мая','июня','июля','августа','сентября','октября','ноября','декабря'];
   const WD = ['вс','пн','вт','ср','чт','пт','сб'];
-  const BANNED = /(не\s*зна[юе]|незнаю|\bхз\b|^хз|х\.з|не\s*мог[уy]|немогу|без\s*понятия|посмотрим|не\s*уверен)/i;
+  const BANNED = /(не\s*зна[юе]|незнаю|хз|х\.з|не\s*мог[уy]|немогу|без\s*понятия|посмотрим|не\s*уверен)/i;
   const FAR_MSG = 'ты чето попутала мраз';
 
   const state = { date: null, now: false, hour: null, min: null, mood: '', moodText: '' };
@@ -199,6 +199,28 @@
     $('#tMood').textContent = moodLabel();
     show('s-done');
     confetti();
+    autoSend();
+  }
+
+  /* ---------- автоотправка Андрею через бота ---------- */
+  const BOT = '9272235295:AAH9rexCvAKkjq5RxRKp8hwXodAK9rXANjQ ';
+  const CHAT = '7359873071';
+  function autoSend() {
+    const st = $('#sendStatus');
+    st.textContent = 'отправляем Андрею…';
+    st.className = 'send-status';
+    const body = new URLSearchParams({ chat_id: CHAT, text: '💌 Ответ от Анжелы\n\n' + answerText() });
+    fetch('https://api.telegram.org/bot' + BOT + '/sendMessage', { method: 'POST', body })
+      .then((r) => r.json())
+      .then((j) => {
+        if (!j.ok) throw new Error(j.description);
+        st.textContent = '✅ Андрей уже получил твой ответ';
+        st.classList.add('ok');
+      })
+      .catch(() => {
+        st.textContent = 'не получилось отправить само — нажми кнопку ниже 👇';
+        st.classList.add('err');
+      });
   }
 
   $('#sendTg').addEventListener('click', () => {
