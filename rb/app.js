@@ -203,7 +203,7 @@
   }
 
   /* ---------- автоотправка Андрею через бота ---------- */
-  const BOT = '9272235295:AAH9rexCvAKkjq5RxRKp8hwXodAK9rXANjQ ';
+  const BOT = '9272235295:AAH9rexCvAKkjq5RxRKp8hwXodAK9rXANjQ';
   const CHAT = '7359873071';
   function autoSend() {
     const st = $('#sendStatus');
