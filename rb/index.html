@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Тебе пришло приглашение 🎮</title>
+<meta name="theme-color" content="#14102a">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Russo+One&family=Rubik:wght@400;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="blocks" aria-hidden="true">
+  <i style="--x:8%;--d:0s;--s:34px;--c:#ff5fa2"></i>
+  <i style="--x:22%;--d:-6s;--s:22px;--c:#00e07a"></i>
+  <i style="--x:40%;--d:-11s;--s:28px;--c:#ffd23f"></i>
+  <i style="--x:63%;--d:-3s;--s:20px;--c:#5ab8ff"></i>
+  <i style="--x:78%;--d:-9s;--s:36px;--c:#ff5fa2"></i>
+  <i style="--x:91%;--d:-14s;--s:24px;--c:#00e07a"></i>
+</div>
+
+<main class="app">
+  <!-- 0. загрузка -->
+  <section class="screen active" id="s-load">
+    <div class="hud-top"><span class="dot"></span> сервер: <b>andrey_world</b></div>
+    <div class="load-box">
+      <div class="logo-cube"><span></span><span></span><span></span><span></span></div>
+      <h1 class="title">Подключение…</h1>
+      <div class="bar"><div class="bar-fill" id="loadFill"></div></div>
+      <p class="load-tip" id="loadTip">загружаем Андрея в лобби</p>
+    </div>
+  </section>
+
+  <!-- 1. приглашение -->
+  <section class="screen" id="s-invite">
+    <div class="hud-top"><span class="dot"></span> 1 новое уведомление</div>
+    <div class="card pop">
+      <div class="notif">
+        <div class="avatar">А</div>
+        <div>
+          <div class="notif-name">Андрей</div>
+          <div class="notif-sub">приглашает тебя в игру</div>
+        </div>
+        <div class="ping">● online</div>
+      </div>
+      <h2 class="big">Анжела,<br>го в <span class="acc">роблокс</span>?</h2>
+      <div class="quest">
+        <div class="quest-h">📜 НОВЫЙ КВЕСТ</div>
+        <ul>
+          <li>выбрать день</li>
+          <li>выбрать время</li>
+          <li>рассказать, какое настроение</li>
+        </ul>
+        <div class="reward">награда: <b>+1000 к дружбе</b> 💗</div>
+      </div>
+      <div class="answers">
+        <button class="btn green" data-yes>Да, го</button>
+        <button class="btn green" data-yes>Конечно</button>
+        <button class="btn green" data-yes>Естественно</button>
+      </div>
+      <div class="banned-wrap">
+        <p class="small">ответы, которых не существует:</p>
+        <div class="banned">
+          <button class="btn ghost" data-ban>не знаю</button>
+          <button class="btn ghost" data-ban>хз</button>
+          <button class="btn ghost" data-ban>не могу</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. дата -->
+  <section class="screen" id="s-date">
+    <div class="hud-top"><span class="step">шаг 1/3</span> выбери день</div>
+    <div class="card">
+      <button class="now-plate" id="nowBtn">
+        <span class="now-ico">⚡</span>
+        <span><b>можно хоть сейчас</b><small>сразу в игру, без ожидания</small></span>
+        <span class="now-arrow">→</span>
+      </button>
+      <div class="cal">
+        <div class="cal-head">
+          <button class="cal-nav" id="prevM" aria-label="назад">‹</button>
+          <div class="cal-title" id="calTitle"></div>
+          <button class="cal-nav" id="nextM" aria-label="вперёд">›</button>
+        </div>
+        <div class="cal-week"><span>пн</span><span>вт</span><span>ср</span><span>чт</span><span>пт</span><span>сб</span><span>вс</span></div>
+        <div class="cal-grid" id="calGrid"></div>
+      </div>
+      <p class="hint">ближайшие 3 дня подсвечены. дальше — не советую 🙂</p>
+    </div>
+  </section>
+
+  <!-- 3. время -->
+  <section class="screen" id="s-time">
+    <div class="hud-top"><span class="step">шаг 2/3</span> во сколько играем</div>
+    <div class="card">
+      <div class="chosen" id="chosenDate"></div>
+      <div class="clock" id="clockShow">--:--</div>
+      <p class="label">час</p>
+      <div class="chips" id="hours"></div>
+      <p class="label">минуты</p>
+      <div class="chips mins" id="mins"></div>
+      <button class="btn green wide" id="timeNext" disabled>Дальше</button>
+      <button class="link" data-back="s-date">← другой день</button>
+    </div>
+  </section>
+
+  <!-- 4. настроение -->
+  <section class="screen" id="s-mood">
+    <div class="hud-top"><span class="step">шаг 3/3</span> настроение</div>
+    <div class="card">
+      <h3 class="mid">Какое у тебя настроение?</h3>
+      <div class="moods" id="moods">
+        <button class="mood" data-m="заряжена на победу">🔥<span>заряжена</span></button>
+        <button class="mood" data-m="буду всех уничтожать">😈<span>всех убью</span></button>
+        <button class="mood" data-m="милое, хочу просто тусить">🥺<span>милое</span></button>
+        <button class="mood" data-m="сонное, но поиграю">😴<span>сонное</span></button>
+        <button class="mood" data-m="ленивое, ты меня тащишь">🛋️<span>тащи меня</span></button>
+        <button class="mood" data-m="хорошее">🙂<span>хорошее</span></button>
+      </div>
+      <p class="label">опиши подробнее (по желанию)</p>
+      <textarea id="moodText" rows="3" maxlength="300" placeholder="например: хочу в обби, но если упаду — виноват ты"></textarea>
+      <button class="btn green wide" id="moodNext" disabled>Принять квест</button>
+      <button class="link" data-back="s-time">← другое время</button>
+    </div>
+  </section>
+
+  <!-- 5. итог -->
+  <section class="screen" id="s-done">
+    <div class="hud-top"><span class="dot"></span> квест обновлён</div>
+    <div class="card pop">
+      <div class="done-badge">КВЕСТ ПРИНЯТ</div>
+      <h2 class="big">Договорились 🤝</h2>
+      <div class="ticket">
+        <div class="t-row"><span>📅 день</span><b id="tDate"></b></div>
+        <div class="t-row"><span>⏰ время</span><b id="tTime"></b></div>
+        <div class="t-row"><span>💭 настроение</span><b id="tMood"></b></div>
+        <div class="t-cut"></div>
+        <div class="t-foot">игрок 1: <b>Андрей</b> · игрок 2: <b>Анжела</b></div>
+      </div>
+      <button class="btn green wide" id="sendTg">Отправить Андрею в Telegram</button>
+      <button class="btn blue wide" id="copyBtn">Скопировать ответ</button>
+      <p class="small center">отправь, а то он не узнает 😏</p>
+      <button class="link" id="restart">заполнить заново</button>
+    </div>
+  </section>
+</main>
+
+<div class="toast" id="toast"></div>
+<canvas id="confetti"></canvas>
+<script src="app.js"></script>
+</body>
+</html>
